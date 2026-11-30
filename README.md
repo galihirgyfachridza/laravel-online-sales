@@ -1,58 +1,108 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Online Sales
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+REST API dan antarmuka toko online berbasis Laravel (autentikasi Sanctum, role customer/admin), di-deploy di Vercel.
 
-## About Laravel
+## Fitur
+- Registrasi dan login (customer dan admin)
+- Katalog produk, keranjang, dan checkout
+- Manajemen pesanan oleh admin
+- Customer membatalkan pesanan `pending` (stok dikembalikan)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Cara Menjalankan
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Endpoint Utama
+| Method | Endpoint | Keterangan |
+|--------|----------|------------|
+| POST | /api/v1/auth/login | Login |
+| POST | /api/v1/checkout | Checkout (customer) |
+| PATCH | /api/v1/orders/{order}/cancel | Batalkan pesanan pending |
 
-## Contributing
+## Pengujian
+```bash
+php artisan test
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Riwayat Tag
+```text
+m1-auth-role    Merge branch 'milestone/01-auth-role'
+m2-master-product Merge branch 'milestone/02-master-product'
+m3-inventory-shipping Merge branch 'milestone/03-inventory-shipping'
+m4-storefront   Merge branch 'milestone/04-storefront'
+m5-cart         Merge branch 'milestone/05-cart'
+m6-checkout     Merge branch 'milestone/06-checkout'
+m7-order-admin  Merge branch 'milestone/07-order-admin'
+m8-final        Merge branch 'milestone/08-qa'
+m9-rest-api     merge: milestone M9 REST API
+m10-api-tested  merge: milestone M10 API testing
+m11-vercel-live merge: milestone M11 Vercel deployment
+```
 
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Riwayat Commit
+```text
+* 52d551a (HEAD -> feature/customer-cancel-order, origin/feature/customer-cancel-order) feat: customer cancel order
+*   66807db (tag: m11-vercel-live, origin/main, origin/HEAD, main) merge: milestone M11 Vercel deployment
+|\  
+| * 9378118 (origin/milestone/m11-vercel-deployment, milestone/m11-vercel-deployment) fix error css
+| * 6bc9d69 add untracked files
+| * 9de0a09 chore(deploy): add Vercel container configuration
+|/  
+*   5a0d269 (tag: m10-api-tested) merge: milestone M10 API testing
+|\  
+| * fcba87e (milestone/m10-api-testing) test(api): add catalog auth and checkout feature tests
+|/  
+*   cf84c26 (tag: m9-rest-api) merge: milestone M9 REST API
+|\  
+| * 28942a3 (milestone/m9-rest-api) feat(api): add catalog auth checkout and order endpoints
+| * 8e93b92 feat(api): add API requests and JSON resources
+| * a79dfc3 feat(api): install Sanctum and enable API routing
+|/  
+* 93573cc fix(views): clean up checkout token and stock index view
+*   fafeb34 (tag: m8-final) Merge branch 'milestone/08-qa'
+|\  
+| * 3907eb8 (milestone/08-qa) fix: resolve final QA findings
+| * 687e7aa docs: complete installation and testing guide
+|/  
+*   788bf55 (tag: m7-order-admin) Merge branch 'milestone/07-order-admin'
+|\  
+| * 831f5c3 (milestone/07-order-admin) feat(order): add order status workflow and stock rollback on cancel
+| * 5b75165 feat(admin): add transaction dashboard and order validation
+|/  
+*   52a7b48 (tag: m6-checkout) Merge branch 'milestone/06-checkout'
+|\  
+| * 8750615 (milestone/06-checkout) feat(checkout): add transactional checkout and customer order history
+| * 89ae02b feat(order): add order schema and relationships
+|/  
+*   377021f (tag: m5-cart) Merge branch 'milestone/05-cart'
+|\  
+| * c463cdd (milestone/05-cart) feat(cart): add session based shopping cart
+|/  
+*   47fbed3 (tag: m4-storefront) Merge branch 'milestone/04-storefront'
+|\  
+| * f52f3bb (milestone/04-storefront) feat(storefront): add product detail by slug
+| * 4a9b28f feat(storefront): add product catalog filters and pagination
+|/  
+*   7edc810 (tag: m3-inventory-shipping) Merge branch 'milestone/03-inventory-shipping'
+|\  
+| * 5b87109 (milestone/03-inventory-shipping) feat(shipping): add shipping service management
+| * 32eae10 feat(inventory): add stock movement and stock-in transaction
+|/  
+*   be34b3c (tag: m2-master-product) Merge branch 'milestone/02-master-product'
+|\  
+| * 6816451 (milestone/02-master-product) feat(admin): add category management
+| * d85ea51 feat(admin): add product management with image upload
+| * e8bf275 feat(catalog): add category and product schema
+|/  
+*   bde70e2 (tag: m1-auth-role) Merge branch 'milestone/01-auth-role'
+|\  
+| * e807e55 (milestone/01-auth-role) feat(auth): add role middleware and admin seeder
+| * 24d9059 feat(auth): add customer registration and login
+|/  
+* 453c4a5 chore: initialize Laravel online sales project
+```
